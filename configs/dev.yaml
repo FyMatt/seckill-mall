@@ -1,0 +1,39 @@
+server:
+  name: seckill-mall
+  port: 8080
+  run_mode: release  # 【核心】改为release，关闭debug日志
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  username: root
+  password: "123qwe"
+  database: seckill_mall
+  charset: utf8mb4
+  max_open_conns: 1000   # 🔥 最大连接数
+  max_idle_conns: 200    # 🔥 空闲连接
+  conn_max_lifetime: 7200 # 🔥 连接生命周期延长
+
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: "123qwe"
+  db: 0
+  pool_size: 2000        # 🔥 放大到 2000，应对高并发
+  min_idle_conns: 200    # 🔥 最小空闲连接提升
+  dial_timeout: 1s        # 🔥 缩短超时，快速失败
+  read_timeout: 500ms     # 🔥 读超时
+  write_timeout: 500ms    # 🔥 写超时
+  pool_timeout: 1s        # 🔥 连接池等待超时
+
+jwt:
+  secret: your-secret-key-change-in-production
+  expire_hour: 24
+
+log:
+  level: info  # 【核心】改为info，减少日志IO
+  file_name: ./logs/seckill.log
+  max_size: 100
+  max_backup: 3
+  max_age: 7
+  compress: true
